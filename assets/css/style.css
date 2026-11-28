@@ -109,20 +109,30 @@ main { flex: 1; padding-top: 86px; }
 .logo-group > .kt { margin-left: .05em; }
 .logo-group > .kd { margin-left: .03em; }
 
-/* Hover / keyboard focus: each group nudges its own way */
-.logo:hover .logo-line:first-child .logo-group:nth-child(1),
-.logo:focus-visible .logo-line:first-child .logo-group:nth-child(1) { transform: translate(-.04em, -.08em); }
-.logo:hover .logo-line:first-child .logo-group:nth-child(2),
-.logo:focus-visible .logo-line:first-child .logo-group:nth-child(2) { transform: translate(.03em, .06em) rotate(-3deg); }
-.logo:hover .logo-line:first-child .logo-group:nth-child(3),
-.logo:focus-visible .logo-line:first-child .logo-group:nth-child(3) { transform: translate(.06em, -.04em); }
-.logo:hover .logo-line:last-child .logo-group:nth-child(1),
-.logo:focus-visible .logo-line:last-child .logo-group:nth-child(1) { transform: translate(-.03em, .06em); }
-.logo:hover .logo-line:last-child .logo-group:nth-child(2),
-.logo:focus-visible .logo-line:last-child .logo-group:nth-child(2) { transform: translate(.05em, -.07em) rotate(2deg); }
-.logo:hover .logo-line:last-child .logo-group:nth-child(3),
-.logo:focus-visible .logo-line:last-child .logo-group:nth-child(3) { transform: translate(.08em, .03em); }
-.logo:active .logo-group { transform: scale(.96); transition-duration: .12s; }
+/* Each group nudges its own way (--dx, --dy, tilt --r).
+   --amp scales the movement: 1 with a mouse, bigger on phones. */
+.logo { --amp: 1; }
+.logo-line:first-child .logo-group:nth-child(1) { --dx: -.04em; --dy: -.08em; --r: 0deg; }
+.logo-line:first-child .logo-group:nth-child(2) { --dx: .03em;  --dy: .06em;  --r: -3deg; }
+.logo-line:first-child .logo-group:nth-child(3) { --dx: .06em;  --dy: -.04em; --r: 0deg; }
+.logo-line:last-child .logo-group:nth-child(1)  { --dx: -.03em; --dy: .06em;  --r: 0deg; }
+.logo-line:last-child .logo-group:nth-child(2)  { --dx: .05em;  --dy: -.07em; --r: 2deg; }
+.logo-line:last-child .logo-group:nth-child(3)  { --dx: .08em;  --dy: .03em;  --r: 0deg; }
+
+/* Hover / keyboard focus. On phones (no hover) main.js adds .is-playful
+   when the page opens, on tap, and while the photo row is swiped. */
+.logo:hover .logo-group,
+.logo:focus-visible .logo-group,
+.logo.is-playful .logo-group {
+  transform: translate(calc(var(--dx) * var(--amp)), calc(var(--dy) * var(--amp))) rotate(calc(var(--r) * var(--amp)));
+}
+.logo:active .logo-group {
+  transform: translate(calc(var(--dx) * var(--amp)), calc(var(--dy) * var(--amp))) rotate(calc(var(--r) * var(--amp))) scale(.96);
+  transition-duration: .12s;
+}
+@media (hover: none) {
+  .logo { --amp: 1.8; }
+}
 
 .header-right {
   display: flex;
@@ -285,17 +295,7 @@ body.layout-h .footer {
 
 /* ---------- Info & Contact ---------- */
 
-.about {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  gap: 72px;
-  align-items: start;
-}
-
-.about-photo {
-  position: sticky;
-  top: 32px;
-}
+.about { max-width: 720px; }
 [data-about="bio"] p { white-space: pre-line; }
 
 .eyebrow {
@@ -469,8 +469,6 @@ body.layout-h .footer {
     gap: 16px 24px;
   }
   main { padding-top: 48px; }
-  .about { grid-template-columns: 1fr; gap: 40px; }
-  .about-photo { position: static; max-width: 520px; }
 }
 
 @media (max-width: 700px) {

@@ -208,7 +208,23 @@
       }
       a.href = key === 'email' ? 'mailto:' + value : value;
       if (a.hasAttribute('data-link-text')) a.textContent = value;
+      if (a.hasAttribute('data-link-handle')) {
+        const handle = handleOf(key, value);
+        if (handle) a.textContent = handle;
+      }
     });
+  }
+
+  // "https://www.instagram.com/ta.ni.ax/" -> "@ta.ni.ax", LinkedIn -> "tetiana-fedotova"
+  function handleOf(key, url) {
+    try {
+      const parts = new URL(url).pathname.split('/').filter(Boolean);
+      const name = decodeURIComponent(parts[parts.length - 1] || '');
+      if (!name) return '';
+      return key === 'instagram' ? '@' + name.replace(/^@/, '') : name;
+    } catch (e) {
+      return '';
+    }
   }
 
   function applyAbout() {
@@ -437,6 +453,40 @@
   }
 
   /* =====================================================================
+     Wordmark motion on phones
+     There is no hover on a touch screen, so the letters nudge when the
+     page opens, when the wordmark is tapped, and while the photos are swiped.
+     ===================================================================== */
+
+  function initLogoMotion() {
+    const logo = document.querySelector('.logo');
+    if (!logo || reduceMotion || !window.matchMedia('(hover: none)').matches) return;
+
+    let timer = null;
+    const play = (ms) => {
+      logo.classList.add('is-playful');
+      clearTimeout(timer);
+      timer = setTimeout(() => logo.classList.remove('is-playful'), ms);
+    };
+
+    setTimeout(() => play(650), 350);
+
+    // Let the nudge show for a moment before going to Portraits
+    logo.addEventListener('click', (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      play(1000);
+      const href = logo.href;
+      setTimeout(() => { window.location.href = href; }, 280);
+    });
+
+    // Scroll events don't bubble, so listen while they travel down (capture)
+    document.addEventListener('scroll', (e) => {
+      if (e.target instanceof Element && e.target.classList.contains('h-track')) play(260);
+    }, { capture: true, passive: true });
+  }
+
+  /* =====================================================================
      Start
      ===================================================================== */
 
@@ -445,4 +495,5 @@
   document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
   document.querySelectorAll('[data-gallery]').forEach(initGallery);
   initScrollButton();
+  initLogoMotion();
 })();
