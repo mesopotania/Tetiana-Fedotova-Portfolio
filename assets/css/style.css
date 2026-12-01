@@ -142,8 +142,11 @@ main { flex: 1; padding-top: 86px; }
 
 .nav {
   display: flex;
-  gap: 38px;
-  font-size: 18px;
+  gap: 30px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  text-transform: uppercase;
 }
 .nav a {
   color: var(--muted);
@@ -475,7 +478,7 @@ body.layout-h .footer {
   :root { --gutter: 16px; --gap: 16px; }
   .header { padding-top: 18px; }
   .logo { font-size: 18px; }
-  .nav { flex-wrap: wrap; gap: 8px 22px; font-size: 16px; }
+  .nav { flex-wrap: wrap; gap: 8px 20px; font-size: 13px; }
   .social a { width: 32px; height: 32px; }
   main { padding-top: 36px; }
   .lead { font-size: 25px; }
