@@ -31,17 +31,19 @@ window.SITE = {
       {"src":"photos/portraits/dscf8419.jpg","alt":"","caption":"","size":"normal"},
       {"src":"photos/portraits/dscf8433.jpg","alt":"","caption":"","size":"normal"},
       {"src":"photos/portraits/fb8fda64-53bb-4ec4-9a82-3206c4aa2d00.jpg","alt":"","caption":"","size":"normal"},
-      {"src":"photos/portraits/img-2267.jpg","alt":"","caption":"","size":"normal","crop":{"x":0.1469,"y":0.0557,"w":0.8531,"h":0.8531,"aspect":"original"}}
+      {"src":"photos/portraits/dscf5311.jpg","alt":"","caption":"","size":"normal","crop":{"x":0.2596,"y":0.1416,"w":0.5131,"h":0.5131,"aspect":"original"}},
+      {"src":"photos/portraits/img-2267.jpg","alt":"","caption":"","size":"normal","crop":{"x":0.2384,"y":0.1987,"w":0.5786,"h":0.5786,"aspect":"original"}}
     ],
     "black-and-white": [
       {"src":"photos/black-and-white/dscf0039.jpg","alt":"","caption":"","size":"normal"},
       {"src":"photos/black-and-white/dscf1206.jpg","alt":"","caption":"","size":"normal"},
       {"src":"photos/black-and-white/dscf0053.jpg","alt":"","caption":"","size":"normal"},
+      {"src":"photos/black-and-white/dscf5218.jpg","alt":"","caption":"","size":"normal","crop":{"x":0.2766,"y":0.1836,"w":0.5298,"h":0.5298,"aspect":"original"}},
       {"src":"photos/black-and-white/dscf1229.jpg","alt":"","caption":"","size":"normal","crop":{"x":0.178,"y":0.178,"w":0.822,"h":0.822,"aspect":"original"}},
+      {"src":"photos/black-and-white/dscf5241.jpg","alt":"","caption":"","size":"normal"},
       {"src":"photos/black-and-white/dscf0042.jpg","alt":"","caption":"","size":"normal"},
       {"src":"photos/black-and-white/dscf1251.jpg","alt":"","caption":"","size":"normal"},
-      {"src":"photos/black-and-white/dscf8386.jpg","alt":"","caption":"","size":"normal"},
-      {"src":"photos/black-and-white/dscf8540.jpg","alt":"","caption":"","size":"normal"}
+      {"src":"photos/black-and-white/dscf8386.jpg","alt":"","caption":"","size":"normal"}
     ]
   }
 };
